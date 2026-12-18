@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03a29a4d22a3bf0439df209d16bdec44, type: 3}
+  m_Name: "\u0410\u043D\u0430\u043B\u044C\u043D\u0430\u044F \u043F\u0440\u043E\u0431\u043A\u0430"
+  m_EditorClassIdentifier: Assembly-CSharp::ArmorData
+  itemName: "\u0410\u043D\u0430\u043B\u044C\u043D\u0430\u044F \u043F\u0440\u043E\u0431\u043A\u0430"
+  description: "\u043E\u043B\u044F\u043B\u044F"
+  icon: {fileID: 0}
+  itemType: 1
+  slot: 4
+  value: 10
+  weight: 1
+  stackable: 0
+  maxStack: 1
+  armor: 5
+  magicArmor: 0
+  fireRes: 0
+  iceRes: 0
+  poisonRes: 0
+  lightningRes: 0
+  sleepRes: 0
+  fearRes: 0
+  silenceRes: 0

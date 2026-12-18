@@ -1,28 +1,88 @@
 # dlords
 
-Попытка воссоздать **Dungeon Lords** — Unity-проект.
+2D top-down action RPG — попытка воссоздать классический **Dungeon Lords** на Unity.
 
-В репозитории хранится канон проекта: папки версий **без кэша Unity**
-(`Library/`, `Logs/`, `UserSettings/` — не коммитятся, Unity пересоздаст их
-при первом открытии). Архивы каждой версии для загрузки — в [релизах](../../releases).
+## Задумка
+
+Топ-даун экшен в духе Dungeon Lords: персонаж исследует мир, сражается,
+собирает лут и общается с NPC. Персонаж здесь — не просто спрайт, а система:
+раса, пол, «предрасположенности» (affinity), дающие бонусы к статам и
+открывающие дальнейшее развитие, инвентарь, экипировка и золото.
+
+## Реализованные системы
+
+- **Персонажи** — `Character` (имя, здоровье, статы, инвентарь, экипировка);
+  игрок — `PlayerCharacter` (раса `PlayerRace`, пол `Gender`, набор affinites).
+- **Развитие персонажа** — `CharacterAffinity`: ScriptableObject «предрасположенности»
+  с бонусами (сила / ловкость / выносливость) и цепочкой разблокировок.
+- **Бой** — ближняя атака с направлением и проверкой препятствий; `Combat` +
+  `PlayerCombatController` + `TargetDetector`; `EnemyAI` (дистанция атаки,
+  кулдауны, поиск цели).
+- **Лут** — `LootTable` / `LootEntry` (ScriptableObjects), `LootSpawner`,
+  предметы в мире (`WorldItem` + префаб), спавнер `WorldItemSpawner`.
+- **Инвентарь и экипировка** — инвентарь на персонажа (не глобальный), золото,
+  много-слотовая экипировка (оружие, вторая рука, шлем, нагрудник, ...),
+  типы предметов: оружие / броня / расходники / квестовые / разное,
+  `InventoryFilter`, действия предметов (`ItemAction`).
+- **Диалоги** — древовидные: узлы (`DialogueNode`), выбор (`DialogueChoice`),
+  условия (`DialogueCondition`) и действия (`DialogueAction`),
+  UI выбора и очередь сообщений (`DialogueMessageUI`).
+- **Интеракция** — единая система `IInteractable` / `Interactable`:
+  игрок взаимодействует с ближайшей целью (сундук, предмет, NPC)
+  одним действием (`PlayerInteractor`).
+- **Ввод** — новое Input System, маппинг в `Input/GameInput.inputactions`
+  (обёртка `GameInput`).
+
+## Техника
+
+- Unity **6.4.11f1**, URP 2D, C#.
+- Внешних зависимостей нет — все пакеты из реестра Unity
+  (версии зафиксированы в `Packages/packages-lock.json`).
+- Сцены: `Village` (основная), `SampleScene` (тестовая).
 
 ## Версии
 
-| Версия | Папка | Релиз |
-|---|---|---|
-| v0.1 | `demo_v0.1/` | [v0.1](releases/tag/v0.1) |
-| v0.2 | `demo_v0.2/` | [v0.2](releases/tag/v0.2) |
-| v0.25 | `demo_v0.25/` | [v0.25](releases/tag/v0.25) |
-| v0.3 | `demo_v0.3/` | [v0.3](releases/tag/v0.3) |
-| v0.4 | `demo_v0.4/` | [v0.4](releases/tag/v0.4) |
+| Версия | Папка | Содержание | Релиз |
+|---|---|---|---|
+| v0.1 | `demo_v0.1/` | Каркас: персонажи, бой, инвентарь, предметы, деревня | [v0.1](releases/tag/v0.1) |
+| v0.2 | `demo_v0.2/` | Система диалогов, много-слотовая экипировка, HUD | [v0.2](releases/tag/v0.2) |
+| v0.25 | `demo_v0.25/` | UI сообщений диалогов | [v0.25](releases/tag/v0.25) |
+| v0.3 | `demo_v0.3/` | Ядро персонажа + affinity, реворк боя, лут, золото | [v0.3](releases/tag/v0.3) |
+| v0.4 | `demo_v0.4/` | Input System и единая система интеракции | [v0.4](releases/tag/v0.4) |
 
-## Открытие
+Детальный changelog — в описании каждого релиза.
 
-- Unity **6.4.11f1** (см. `ProjectSettings/ProjectVersion.txt` в версии).
-- Открыть нужную папку версии как проект. Кэш `Library/` соберётся сам
-  (первое открытие будет дольше из-за реимпорта).
+## Структура
+
+```
+Assets/
+├── Scripts/
+│   ├── Characters/   # Character, PlayerCharacter, статы, HP, affinity, движение
+│   ├── Combat/       # Combat, EnemyAI, TargetDetector, DamageInfo
+│   ├── Dialogue/     # менеджер, узлы, выбор, условия, действия, UI
+│   ├── Interaction/  # IInteractable, Interactable, PlayerInteractor
+│   ├── Input/        # GameInput (Input System)
+│   ├── Inventory/    # Inventory, Equipment, InventoryFilter
+│   ├── Items/        # типы предметов, слоты, ItemAction, ItemInstance
+│   ├── Loot/         # LootTable, LootSpawner, LootResult
+│   ├── UI/           # HUD, окна инвентаря
+│   ├── World/        # Chest, WorldItem, NPC, спавнеры
+│   └── Managers/     # GameManager
+├── Data/             # данные диалогов (ScriptableObjects)
+├── Items/            # предметы (оружие/броня/...)
+├── Prefabs/          # префабы (UI, WorldItem)
+├── Scenes/           # Village, SampleScene
+└── Input/            # GameInput.inputactions
+```
+
+## Открытие проекта
+
+См. `START.txt` в каждой папке версии: Unity Hub → Install Editor 6.4.11f1
+→ Add project.
 
 ## Конвенция
 
-- Канон без `Library/` (см. `/.gitignore`).
-- Новая версия = новая папка `demo_vX` + коммит + релиз с архивом.
+- В репозитории и архивах — канон **без кэша Unity** (`Library/`, `Logs/`,
+  `UserSettings/` — не коммитятся, Unity пересоздаст их при первом открытии;
+  см. `/.gitignore`).
+- Новая версия = новая папка `demo_vX` + коммит + релиз с архивом и changelog.
